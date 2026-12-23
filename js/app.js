@@ -278,6 +278,7 @@ const actions = {
     toast(`Undone: ${undone}`);
     announcer.textContent = `Undone: ${undone}`;
   },
+  'find-board'() { app.querySelector('.board').scrollIntoView({ behavior: 'smooth', block: 'end' }); },
   tab({ p }) { ui.tab = Number(p); render(); },
   finish() { if (gameAction({ type: 'finish' })) saveAndRender(); },
   'ask-finish'() {
@@ -312,6 +313,7 @@ document.addEventListener('click', (e) => {
   const button = e.target.closest('[data-do]');
   if (!button || button.disabled) return;
   const { do: name, ...args } = button.dataset;
+  toastBox.classList.remove('show');
   actions[name](args);
 });
 

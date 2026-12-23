@@ -33,6 +33,7 @@ export function home() {
     <div class="menu">
       ${carryOn}
       <button class="mode" data-do="setup" data-mode="paper"><b>Paper mode</b><span>You’ve each filled in a paper grid. This calls the squares and keeps score.</span></button>
+      <button class="mode" data-do="setup" data-mode="phone"><b>Phone mode</b><span>No paper. Your secret grids live on this phone and you pass it round.</span></button>
       <button class="plain" data-do="rules">Rules</button>
     </div>
     ${tallyLine()}
@@ -102,7 +103,7 @@ export function fillGrid(ui) {
   const empty = grid.filter((x) => !x).length;
   const hint = ui.brush ? `Tap squares to place ${R.ITEM[ui.brush].label}. ${left[ui.brush]} left.`
     : ui.selected !== null ? (grid[ui.selected] ? 'Now tap another square to swap them.' : 'Now pick something to go here.')
-    : empty ? 'Pick something below, then tap where it goes.'
+    : empty ? `Pick something below, then tap where it goes. ${plural(empty, 'square')} to fill.`
     : 'All done. To move something, tap it, then tap where it should go.';
   const cells = grid.map((id, sq) => `<button class="cell ${id ? 'found' : 'sea'} ${id && !R.ITEM[id].gold ? 'special' : ''} ${ui.selected === sq ? 'picked' : ''}" data-do="place" data-sq="${sq}" aria-label="${R.squareName(sq)}${id ? `, ${R.ITEM[id].label}` : ', empty'}">${id ? face(id) : ''}</button>`);
   // Good stuff first, since the 200s are what people leave to "fill the rest"
@@ -110,13 +111,13 @@ export function fillGrid(ui) {
   return `<main class="page fill p${filling}">
     <div class="secret-bar">${esc(names[filling])}’s secret grid</div>
     <p class="hint">${hint}</p>
-    ${chart(cells)}
     <div class="pair">
-      <button class="plain" data-do="fill-rest" ${empty ? '' : 'disabled'}>${empty === 49 ? 'Fill it randomly' : 'Fill the rest randomly'}</button>
+      <button class="plain" data-do="fill-rest" ${empty ? '' : 'disabled'}>${empty === 49 ? 'Fill it randomly' : 'Fill in the rest'}</button>
       <button class="plain" data-do="${ui.selected !== null && grid[ui.selected] ? 'take-off' : 'clear-grid'}" ${empty === 49 ? 'disabled' : ''}>${ui.selected !== null && grid[ui.selected] ? 'Take it off' : 'Clear it all'}</button>
     </div>
-    ${empty ? `<div class="tray">${tray.map((i) => `<button data-do="brush" data-item="${i.id}" class="${ui.brush === i.id ? 'on' : ''}" ${left[i.id] ? '' : 'disabled'}><span class="tile">${face(i.id)}</span><small>${i.gold ? `${left[i.id]} left` : i.label}</small></button>`).join('')}</div>` : ''}
-    <div class="dock"><button class="big" data-do="fill-done" ${empty ? 'disabled' : ''}>${empty ? `${plural(empty, 'square')} to fill` : 'Done, hide my grid'}</button></div>
+    ${chart(cells)}
+    ${empty ? `<div class="tray">${tray.map((i) => `<button data-do="brush" data-item="${i.id}" class="${ui.brush === i.id ? 'on' : ''}" ${left[i.id] ? '' : 'disabled'}><span class="tile">${face(i.id)}</span><small>${i.gold ? `${left[i.id]} left` : i.label}</small></button>`).join('')}</div>`
+      : '<div class="dock"><button class="big" data-do="fill-done">Done, hide my grid</button></div>'}
   </main>`;
 }
 
@@ -231,8 +232,8 @@ export function play(ui) {
     stage = `<div class="opening"><h2>All hands on deck</h2><p>${g.mode === 'paper' ? 'Have your paper grids ready, and keep them to yourselves.' : 'Everyone’s grid is hidden. Put the phone where you can all see it.'} ${who(g, 0)} goes first.</p></div>`;
   } else {
     stage = `<div class="called" data-round="${round}"><p>Square ${g.called.length} of ${R.SIZE}</p>${hoist(square)}</div>`;
+    if (prompt) stage += question(g, prompt);
     if (g.mode === 'phone') stage += reveal(g);
-    if (prompt) stage += question(g, prompt, ui);
     const said = roundLines(g);
     if (said.length) stage += `<ul class="said">${lines(g, said)}</ul>`;
   }
@@ -243,7 +244,9 @@ export function play(ui) {
       <p>Tap a square on the board${g.mode === 'phone' ? ', or look at your own grid first' : ''}.</p>
       ${g.mode === 'phone' ? `<button class="answer" data-do="peek" data-p="${picker}">${symbol('eye')} Look at my grid in secret</button>` : ''}
     </section>`;
-    main = `<button class="big" data-do="call-choice" ${ui.choice === null ? 'disabled' : ''}>${ui.choice === null ? `${esc(g.names[picker])}: tap a square` : `Call ${R.squareName(ui.choice)}`}</button>`;
+    main = ui.choice === null
+      ? `<button class="big waiting-pick" data-do="find-board">${esc(g.names[picker])}: tap a square</button>`
+      : `<button class="big" data-do="call-choice">Call ${R.squareName(ui.choice)}</button>`;
   } else if (phase === 'ready') {
     main = left ? `<button class="big" data-do="call">${round ? 'Call the next square' : 'Call the first square'}</button>`
       : '<button class="big" data-do="finish">Count the loot</button>';
@@ -265,7 +268,7 @@ export function play(ui) {
     </nav>`;
 }
 
-function question(g, q, ui) {
+function question(g, q) {
   const name = esc(g.names[q.player]);
   if (q.type === 'enter') {
     const left = R.leftForPlayer(g, q.player);
@@ -312,7 +315,8 @@ function ending(g, ui) {
     ${board(g, ui, { showAll })}
     ${showAll && early ? '<p class="note">Faded squares were never called.</p>' : ''}
     <div class="pair"><button class="plain" data-do="log">What happened</button><button class="plain" data-do="undo" ${data.revealed ? 'disabled' : ''}>${g.now.endedEarly ? 'Carry on playing' : 'Undo'}</button></div>
-    <div class="dock"><button class="big" data-do="again">Play again</button><button class="plain" data-do="home">Home</button></div>
+    <button class="plain" data-do="home">Home</button>
+    <div class="dock"><button class="big" data-do="again">Play again</button></div>
   </main>`;
 }
 

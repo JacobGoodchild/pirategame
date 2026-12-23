@@ -7,11 +7,11 @@
 // AFTER CHANGING ANY FILE, run:  node tools/stamp.mjs
 // That updates the list below. A changed list is what tells phones there's a new version.
 /* stamp:start */
-const VERSION = 'ce112caada76';
+const VERSION = '6ff016271fe9';
 const FILES = {
   'index.html': 'bcbb73a7e530153b',
   'manifest.webmanifest': 'd353950df30bfea9',
-  'css/style.css': '4939286f4b6fc3b3',
+  'css/style.css': '32ca99e6df1ca0f1',
   'fonts/alegreya-sans-500.woff2': '55b61d22cc7afd0b',
   'fonts/alegreya-sans-800.woff2': '93e1e6c3b5ee009a',
   'fonts/skranji-700.woff2': 'ff1fc2743a60562d',
@@ -19,13 +19,13 @@ const FILES = {
   'icons/icon-192.png': '18af5b243a5ec5ff',
   'icons/icon-512.png': 'ef9acccb1e4f592b',
   'icons/icon-mask-512.png': 'eda19b2ce5e8a36e',
-  'js/app.js': '72121b9635f5869b',
+  'js/app.js': 'c37f84e27fbfb9a5',
   'js/art.js': '572e59b8adadf812',
   'js/extras.js': '197948e48ac729ba',
   'js/offline.js': 'cd3cc99d143d919b',
   'js/rules.js': 'b6ce97b9909d9719',
   'js/store.js': '0a25a1d6dd9e0319',
-  'js/views.js': '3adb7422c737f8b1',
+  'js/views.js': '395f500f25884290',
 };
 /* stamp:end */
 
