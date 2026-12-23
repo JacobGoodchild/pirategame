@@ -34,7 +34,7 @@ export function home() {
       ${carryOn}
       <button class="mode" data-do="setup" data-mode="paper"><b>Paper mode</b><span>You’ve each filled in a paper grid. This calls the squares and keeps score.</span></button>
       <button class="mode" data-do="setup" data-mode="phone"><b>Phone mode</b><span>No paper. Your secret grids live on this phone and you pass it round.</span></button>
-      <button class="plain" data-do="rules">Rules</button>
+      <div class="pair"><a class="plain" href="print.html">Print grids</a><button class="plain" data-do="rules">Rules</button></div>
     </div>
     ${tallyLine()}
     <p class="offline ${offlineReady ? 'yes' : ''}">${offlineReady ? 'Saved on this device. Ready for flight mode.' : 'Not saved for offline yet. Keep this open on the internet for a moment.'}</p>
@@ -71,7 +71,8 @@ export function setup() {
       <p class="error" id="setup-error" role="alert"></p>
       ${mode === 'paper' ? `<h2>On each paper grid</h2>
         <p>Draw a 7 by 7 grid, A to G across and 1 to 7 down. Put these in any squares you like, and keep it secret.</p>
-        ${itemList()}` : `
+        ${itemList()}
+        <p class="note">Need blank grids? <a href="print.html">Print some</a>.</p>` : `
         <p>Next, each player fills in a secret grid while the others look away. You can fill it in one tap, or place your best things first.</p>`}
       <div class="dock"><button class="big">${mode === 'paper' ? 'Grids are ready, start' : 'Fill in the grids'}</button></div>
     </form>

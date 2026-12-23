@@ -1,0 +1,55 @@
+/* Sizes are in mm so they come out the same on paper. */
+@page { size: A4 portrait; margin: 10mm; }
+
+.controls { flex: none; padding-bottom: 20px; }
+.controls .top-row a { padding: 12px 12px 12px 0; }
+.stepper { display: flex; align-items: center; gap: 12px; }
+.stepper button { width: 56px; height: 56px; border-radius: 10px; background: var(--sail); color: var(--ink); font: 700 28px var(--display); }
+.stepper button:disabled { opacity: .4; }
+.stepper output { min-width: 48px; text-align: center; font: 700 34px var(--display); color: var(--yellow); }
+
+#sheets { display: grid; justify-content: center; gap: 16px; padding: 0 0 30px; }
+.paper { width: 210mm; height: 297mm; padding: 10mm 12mm; background: #fff; zoom: var(--shrink, 1); }
+
+.sheet { width: 186mm; height: 129mm; display: grid; grid-template-columns: 118mm 1fr; gap: 6mm; align-content: center; color: #000; font-size: 9pt; line-height: 1.2; overflow: hidden; break-inside: avoid; }
+.sheet + .sheet { border-top: .25mm dashed #999; }
+.sheet .grid { display: grid; grid-template: 5mm repeat(7, 16mm) / 6mm repeat(7, 16mm); }
+.sheet .grid > * { display: grid; place-items: center; }
+.sheet .grid b { font: 700 12pt var(--display); }
+.sheet .grid span { border: .2mm solid #000; margin: 0 -.2mm -.2mm 0; font: 700 11pt var(--display); }
+.sheet .grid .sym { width: 9mm; height: 9mm; }
+.sheet .sym .k { fill: #fff; }
+.sheet .sym .kl { stroke: #fff; }
+.side-panel { display: flex; flex-direction: column; gap: 1.8mm; padding-top: 4mm; min-width: 0; }
+.side-panel .line { border-bottom: .2mm solid #000; padding: 1.4mm 0 .6mm; font-weight: 800; }
+.side-panel .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+.side-panel .two p { white-space: nowrap; }
+.side-panel h2 { font-size: 9.5pt; margin-top: 1mm; }
+.side-panel ul { list-style: none; padding: 0; display: grid; gap: 1.1mm; }
+.side-panel li { display: flex; align-items: center; gap: 1.4mm; }
+.side-panel li small { font-size: 8pt; flex: 1; white-space: nowrap; }
+.side-panel li strong { font-size: 9pt; }
+.side-panel .sym { width: 4.4mm; height: 4.4mm; }
+.side-panel .gold { align-items: flex-start; }
+.side-panel .gold strong { flex: none; width: 9mm; }
+.side-panel .gold small { flex: none; width: 7mm; }
+.side-panel .gold span { display: flex; flex-wrap: wrap; gap: .8mm; padding-top: .3mm; }
+.two .box { margin: 0 .3mm 0 .8mm; }
+.box { display: inline-block; flex: none; width: 2.7mm; height: 2.7mm; border: .2mm solid #000; vertical-align: -.3mm; }
+
+@media screen {
+  /* Shrink the preview to fit narrow screens (794px is the width of A4) */
+  @media (max-width: 820px) { .paper { zoom: .58; } }
+  @media (max-width: 480px) { .paper { zoom: .44; } }
+  @media (max-width: 370px) { .paper { zoom: .37; } }
+  .filled .grid span > *, .filled .grid span { color: transparent; }
+  .filled .grid span > * { visibility: hidden; }
+}
+@media print {
+  :root { color-scheme: light; }
+  html, body { background: #fff; min-height: 0; }
+  .controls { display: none; }
+  #sheets { display: block; padding: 0; }
+  .paper { width: auto; height: auto; padding: 0; zoom: 1; break-after: page; }
+  .paper:last-child { break-after: auto; }
+}

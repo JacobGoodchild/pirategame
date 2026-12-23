@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Print grids | The Pirate Game</title>
+  <meta name="theme-color" content="#0f2540">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+  <main class="page controls">
+    <div class="top-row"><a href="./">Back to the game</a></div>
+    <h1>Print grids</h1>
+    <p>Two grids to each A4 page, in black and white.</p>
+    <div class="stepper">
+      <button id="fewer" aria-label="One fewer">−</button>
+      <output id="count" aria-live="polite">2</output>
+      <button id="more" aria-label="One more">+</button>
+      <span>grids to print</span>
+    </div>
+    <label class="switch"><input type="checkbox" id="filled"><span>Fill them in at random</span></label>
+    <p class="note" id="filled-note" hidden>What’s on them is hidden here, so nobody gets a look before they’re handed out.</p>
+    <button class="big" id="print">Print</button>
+  </main>
+  <div id="sheets"></div>
+  <script type="module" src="js/print.js"></script>
+</body>
+</html>
