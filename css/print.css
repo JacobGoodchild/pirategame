@@ -33,7 +33,7 @@
 .side-panel .gold { align-items: flex-start; }
 .side-panel .gold strong { flex: none; width: 9mm; }
 .side-panel .gold small { flex: none; width: 7mm; }
-.side-panel .gold span { display: flex; flex-wrap: wrap; gap: .8mm; padding-top: .3mm; }
+.side-panel .gold span { display: flex; flex-wrap: wrap; gap: .8mm .45mm; padding-top: .3mm; }
 .two .box { margin: 0 .3mm 0 .8mm; }
 .box { display: inline-block; flex: none; width: 2.7mm; height: 2.7mm; border: .2mm solid #000; vertical-align: -.3mm; }
 

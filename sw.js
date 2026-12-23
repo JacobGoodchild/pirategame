@@ -7,12 +7,12 @@
 // AFTER CHANGING ANY FILE, run:  node tools/stamp.mjs
 // That updates the list below. A changed list is what tells phones there's a new version.
 /* stamp:start */
-const VERSION = '6e3f1c2f1220';
+const VERSION = '9dd2c6ebcf01';
 const FILES = {
   'index.html': 'bcbb73a7e530153b',
   'print.html': '2bdc2cf11a3a40d9',
   'manifest.webmanifest': 'd353950df30bfea9',
-  'css/print.css': '94d33ec6683bfe48',
+  'css/print.css': 'ac5de18e9ae17c1a',
   'css/style.css': '32ca99e6df1ca0f1',
   'fonts/alegreya-sans-500.woff2': '55b61d22cc7afd0b',
   'fonts/alegreya-sans-800.woff2': '93e1e6c3b5ee009a',
